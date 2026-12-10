@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-021159-F496-bathory-2025-commutator-logarithm-branch-refutation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $M=\\mathbb{C}^{2\\times 2}$, and let $\\operatorname{End}_{\\mathbb{C}}(M)$ denote the complex-linear maps from $M$ to itself. For $G,X\\in M$, define $L_G(X)=GX$ and $R_G(X)=XG$. The halved commutator is $\\operatorname{ad}_G=\\tfrac12(L_G-R_G)$.\n\nDo there exist functions $\\Lambda_L,\\Lambda_R\\colon M\\to\\operatorname{End}_{\\mathbb{C}}(M)$ for which the following equality holds for every $G\\in M$?\n$$\n\\operatorname{ad}_G=\\tfrac12\\bigl(\\Lambda_L(e^G)-\\Lambda_R(e^G)\\bigr).\n$$\nHere $e^G$ denotes the matrix exponential. The question specializes the extension proposed in Bathory’s Conjecture 3.7 to Eq. (3.42) for complex $2\\times 2$ matrices, with both proposed logarithm operators determined solely by $A=e^G$.",
+          "title": "Recovering the halved commutator from a complex 2×2 matrix exponential (Bathory, Conjecture 3.7)",
+          "value": "The question asks whether the exponential retains enough information to recover the halved commutator in this matrix calculus."
+        },
+        "zh": {
+          "statement": "设 $M=\\mathbb{C}^{2\\times 2}$，记 $\\operatorname{End}_{\\mathbb{C}}(M)$ 为 $M$ 到自身的复线性映射空间。对 $G,X\\in M$，定义 $L_G(X)=GX$ 和 $R_G(X)=XG$，并记半交换子为 $\\operatorname{ad}_G=\\tfrac12(L_G-R_G)$。\n\n是否存在函数 $\\Lambda_L,\\Lambda_R\\colon M\\to\\operatorname{End}_{\\mathbb{C}}(M)$，使下列等式对每个 $G\\in M$ 都成立？\n$$\n\\operatorname{ad}_G=\\tfrac12\\bigl(\\Lambda_L(e^G)-\\Lambda_R(e^G)\\bigr).\n$$\n这里 $e^G$ 表示矩阵指数。本题取巴托里猜想 3.7 所涉及的式 (3.42) 的复 $2\\times 2$ 矩阵情形，要求两个候选对数算子只由 $A=e^G$ 决定。",
+          "title": "巴托里猜想 3.7 中从二阶复矩阵指数恢复半交换子的问题",
+          "value": "本题考察矩阵指数是否保留了恢复半交换子所需的信息。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michal Bathory"
+        ],
+        "locator": "§3.3, p. 15, Conjecture 3.7, specifically the proposed complex extension of Lemma 3.4, Eq. (3.42), p. 12, for 2×2 matrices and logarithm operators that depend only on A = exp(G).",
+        "path": "README.md",
+        "prior_credit": "Michal Bathory proves Eq. (3.42) for real symmetric generators in Lemma 3.4 and proposes the complex extension in Conjecture 3.7.",
+        "revision": "d16fff0bf56e56d1f4f736157df5d75a95a4e7bc",
+        "sha256": "96a37eea90afa3db120b26f0a93ecc1f84617d3178db1120a5b00b5b65ca6278"
+      },
+      "state": "preparing",
+      "target_digest": "e9d5e2a40e795f5219e19e809f105ae282cc97f3d050970fb5d44e34abae63bf"
+    }
+  }
 }
