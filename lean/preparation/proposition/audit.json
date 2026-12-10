@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero, identity, scalar, singular and nonsymmetric matrices are elements of the stated domain. The identity tests candidate functions at exponential inputs.",
+      "clause": "complex-matrix-space",
+      "conclusion": "The identity compares two endomorphisms of the same complex vector space and thus applies to all matrix operands.",
+      "definitions": "Two Fin 2 index sets and the scalar type ℂ specify M. The type →ₗ[ℂ] specifies complex-linear maps from M to M.",
+      "dependencies": "The matrix and linear-map types formalize the specialization of the full operator domain used in Eq. (1.1).",
+      "hypotheses": "The generator and the operator operand lie in the full complex matrix space, with symmetry and spectral restrictions absent from their types.",
+      "nonvacuity": "The space contains zero and identity matrices, as well as nonzero off-diagonal matrix units, so its operands distinguish linear maps.",
+      "quantifiers": "The fixed two-by-two matrix space is used for each candidate function and for every generator and matrix operand.",
+      "scope_and_credit": "Bathory defines the operators on the real matrix space in Eq. (1.1) and proposes the complex generalization in Conjecture 3.7. The registration fixes dimension two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When G is zero or scalar the two multiplication maps agree and the half-difference is the zero operator.",
+      "clause": "left-right-and-halving",
+      "conclusion": "The left side of the goal is the half-difference of left and right multiplication in that order, as in Eq. (1.1).",
+      "definitions": "LinearMap.mulLeft ℂ G sends X to GX and LinearMap.mulRight ℂ G sends X to XG. Complex scalar multiplication applies the factor one half.",
+      "dependencies": "The source convention is Eq. (1.1). Lean uses matrix multiplication and scalar operations on complex-linear maps to express it.",
+      "hypotheses": "Matrix multiplication is defined for these square matrices and is complex-linear in X for fixed G on either side.",
+      "nonvacuity": "On the full matrix space a diagonal matrix with unequal entries can act differently by left and right multiplication on an off-diagonal matrix unit.",
+      "quantifiers": "Every G defines multiplication operators on every X in the full matrix space. X is implicit in the equality of linear maps.",
+      "scope_and_credit": "The multiplication and halved commutator conventions are Bathory’s. Their use over complex two-by-two matrices belongs to the registered specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All generators of a given exponential are within the universal domain, and both candidate functions are evaluated at the same argument there.",
+      "clause": "one-pair-for-all-generators",
+      "conclusion": "The positive target asks for the existence of a single pair satisfying the identity uniformly over all complex two-by-two generators.",
+      "definitions": "Both ΛL and ΛR have type M to Endℂ(M). Complex linearity pertains to their values as operators on X.",
+      "dependencies": "Lean expresses the quantifier order by ∃ followed by ∀. The source’s universal language appears in Conjecture 3.7 on p. 15.",
+      "hypotheses": "The function binders impose no regularity or compatibility condition beyond their types and the displayed equation.",
+      "nonvacuity": "The zero generator is admitted, and the quantifier also ranges over nonscalar generators whose exponential equals the same identity matrix.",
+      "quantifiers": "The existential quantifiers for both candidate functions precede the universal quantifier for G, fixing one pair for every generator.",
+      "scope_and_credit": "Bathory proposes the complex extension. The TrureTuring archive and this registration fix the single-valued and exponential-only interpretation of Eq. (3.42).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For A equal to the identity the two candidate values must be shared across all its logarithms. That value of A is included.",
+      "clause": "equation-3-42",
+      "conclusion": "The equation states ad_G equals one half of the left candidate value minus the right candidate value, with the same input on each side of the subtraction.",
+      "definitions": "The common argument is the matrix exponential NormedSpace.exp G. The candidate values stand for the left and right logarithm operators in Eq. (3.42).",
+      "dependencies": "Equation (3.42) on p. 12 supplies the sign and factor, and the lemma sets A equal to exp G. Lean uses the Mathlib matrix exponential.",
+      "hypotheses": "The registration assumes G is any complex two-by-two matrix and evaluates both candidate maps at A equal to its exponential.",
+      "nonvacuity": "The fixed upstream theorem identifies distinct half-commutator operators at generators with a common exponential, an input present in the target.",
+      "quantifiers": "This equality is the body of the universal quantifier over G and is an equality of the two linear maps on all matrix operands.",
+      "scope_and_credit": "Bathory proves Eq. (3.42) for real symmetric G. TrureTuring result refutes the stated complex two-by-two specialization with operators determined by A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any values at matrices outside the exponential image are unconstrained. Functions on the image can be extended there by the zero endomorphism.",
+      "clause": "exponential-inputs-and-logarithms",
+      "conclusion": "Both terms depend on the same exponential alone, so every generator with that exponential produces the same right-hand operator.",
+      "definitions": "A matrix logarithm of A means a G whose matrix exponential is A. The target directly supplies that witness for every tested A.",
+      "dependencies": "Conjecture 3.7 provides the condition that log A exists, and Lemma 3.4 specializes to A = exp G. The Lean formula retains this domain through its argument.",
+      "hypotheses": "Each queried matrix meets the paper’s logarithm-existence condition by construction. No extra quantifier for a chosen logarithm or branch is needed.",
+      "nonvacuity": "The identity has zero as a logarithm and is an actual argument of both functions, so the logarithm-existence condition leaves a nonempty test domain.",
+      "quantifiers": "The functions are total on M, and the equation constrains their values at exp G for each G in M.",
+      "scope_and_credit": "The source motivates the existence condition. The registration fixes the two functions as functions of A alone and allows arbitrary values subject to the identity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5711bdedeb50e98e06a9b689a4a467c049a4ca18089550944088cbc1157d0824",
+  "repository": "lean4human/L4H-20261210-021159-F496-bathory-2025-commutator-logarithm-branch-refutation",
+  "reviewer_operation": "site-review-Y6-OVpzJAhv-dBu8GHmhE8UnJcXfFRktFDKBZqkikBY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README states the complete positive existence claim for the registered scope. The five anchored rows account for the field and dimension, full operator domain, multiplication order and factor, one pair fixed before every G, equality as endomorphisms, and the shared exponential input with a logarithm. Bathory’s Eq. (1.1) and Eq. (3.42) supply the operations and sign. Conjecture 3.7 supplies the complex extension direction, with the precise two-by-two and exponential-only scope made explicit in the frozen question. The separately pinned result has the negation of this exact proposition.",
+  "source_digest": "96a37eea90afa3db120b26f0a93ecc1f84617d3178db1120a5b00b5b65ca6278",
+  "target_id": "proposition"
+}

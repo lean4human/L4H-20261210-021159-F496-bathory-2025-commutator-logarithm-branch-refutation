@@ -24,6 +24,30 @@
           "value": "本题考察矩阵指数是否保留了恢复半交换子所需的信息。"
         }
       },
+      "review": {
+        "boundary_cases": "The identity is tested, including all G whose exponential is the identity. Values outside the exponential image have no effect on the equality.",
+        "correspondence": {
+          "conclusion": "The two functions must produce half their left-minus-right difference equal to the halved commutator for every G. Lean states this existence claim with exactly these quantifiers and this equality.",
+          "correspondence": "The frozen formula preserves the factor and sign from Eq. (3.42), with Lambda values for its proposed exponential-dependent logarithm operators. The Lean goal expresses the same equality using matrix and linear-map operations.",
+          "definitions": "Equation (1.1) on p. 1 gives multiplication on the left and right by G and their halved difference. The frozen README and Lean use these operators over the full complex two-by-two matrix space.",
+          "hypotheses": "The frozen manuscript fixes one pair of functions to complex-linear endomorphisms for every G. Both receive only A = exp G, for which G supplies a logarithm.",
+          "reviewer": "site-review-Y6-OVpzJAhv-dBu8GHmhE8UnJcXfFRktFDKBZqkikBY",
+          "scope": "The comparison covers Eq. (3.42) under the two-by-two, single-valued, exponential-only interpretation. Bathory’s broader extension also concerns functional calculus, other identities and choices compatible with logarithms.",
+          "source_statement": "Bathory’s v3 Conjecture 3.7 on p. 15 proposes extending the listed identities to every complex G and each A with a logarithm. The registered identity is Lemma 3.4, Eq. (3.42), on p. 12."
+        },
+        "dependencies": "The source correspondence uses v3 Eq. (1.1), Lemma 3.4 and Conjecture 3.7. The target imports Mathlib’s matrix exponential and exponential API. The solution separately imports the pinned TrureTuring theorem.",
+        "domains": "Both matrix indices are Fin 2 and the scalar field is ℂ. The candidate functions take matrices to complex-linear endomorphisms of the full matrix space.",
+        "evidence": {
+          "audit_sha256": "667ba03099721a04e3d9315eaa28e4b5eeca0b8a88bbb61a76087cb585a3fb92",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5711bdedeb50e98e06a9b689a4a467c049a4ca18089550944088cbc1157d0824"
+        },
+        "nonvacuity": "G can be zero and can also be a nonscalar matrix with the same exponential, as documented in the fixed TrureTuring refutation.",
+        "preparer": "site-publication-d16fff0bf56e56d1f4f736157df5d75a95a4e7bc",
+        "reviewer": "site-review-Y6-OVpzJAhv-dBu8GHmhE8UnJcXfFRktFDKBZqkikBY",
+        "source_sha256": "96a37eea90afa3db120b26f0a93ecc1f84617d3178db1120a5b00b5b65ca6278",
+        "target_digest": "e9d5e2a40e795f5219e19e809f105ae282cc97f3d050970fb5d44e34abae63bf"
+      },
       "source": {
         "authors": [
           "Michal Bathory"
@@ -34,7 +58,7 @@
         "revision": "d16fff0bf56e56d1f4f736157df5d75a95a4e7bc",
         "sha256": "96a37eea90afa3db120b26f0a93ecc1f84617d3178db1120a5b00b5b65ca6278"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e9d5e2a40e795f5219e19e809f105ae282cc97f3d050970fb5d44e34abae63bf"
     }
   }
