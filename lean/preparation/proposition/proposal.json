@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $M=\\mathbb{C}^{2\\times 2}$, and let $\\operatorname{End}_{\\mathbb{C}}(M)$ denote the complex-linear maps from $M$ to itself.",
+      "id": "complex-matrix-space",
+      "lean_fragment": "Matrix (Fin 2) (Fin 2) ℂ →\n      (Matrix (Fin 2) (Fin 2) ℂ →ₗ[ℂ] Matrix (Fin 2) (Fin 2) ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $G,X\\in M$, define $L_G(X)=GX$ and $R_G(X)=XG$. The halved commutator is $\\operatorname{ad}_G=\\tfrac12(L_G-R_G)$.",
+      "id": "left-right-and-halving",
+      "lean_fragment": "(1 / 2 : ℂ) • (LinearMap.mulLeft ℂ G - LinearMap.mulRight ℂ G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do there exist functions $\\Lambda_L,\\Lambda_R\\colon M\\to\\operatorname{End}_{\\mathbb{C}}(M)$ for which the following equality holds for every $G\\in M$?",
+      "id": "one-pair-for-all-generators",
+      "lean_fragment": "∃ ΛL ΛR : Matrix (Fin 2) (Fin 2) ℂ →\n      (Matrix (Fin 2) (Fin 2) ℂ →ₗ[ℂ] Matrix (Fin 2) (Fin 2) ℂ),\n    ∀ G : Matrix (Fin 2) (Fin 2) ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\operatorname{ad}_G=\\tfrac12\\bigl(\\Lambda_L(e^G)-\\Lambda_R(e^G)\\bigr).\n$$",
+      "id": "equation-3-42",
+      "lean_fragment": "(1 / 2 : ℂ) • (LinearMap.mulLeft ℂ G - LinearMap.mulRight ℂ G) =\n        (1 / 2 : ℂ) • (ΛL (NormedSpace.exp G) - ΛR (NormedSpace.exp G))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The functions themselves may be arbitrary subject to the displayed equality. Every evaluated input $A=e^G$ has a matrix logarithm, since $G$ is one.",
+      "id": "exponential-inputs-and-logarithms",
+      "lean_fragment": "(ΛL (NormedSpace.exp G) - ΛR (NormedSpace.exp G))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d16fff0bf56e56d1f4f736157df5d75a95a4e7bc",
+  "reading": {
+    "en": {
+      "contribution": "This registration isolates the two-by-two complex case with a fixed pair of operator-valued functions of the exponential. The positive Lean proposition is the existence claim and the fixed TrureTuring theorem proves its negation.",
+      "credit": "Michal Bathory introduced the calculus and proved the real symmetric identity in Lemma 3.4, then proposed the complex extension in Conjecture 3.7. TrureTuring formalized the refutation of the registered specialization.",
+      "motivation": "Bathory uses the half-commutator to express derivatives of matrix functions. Equation (3.42) asks whether the exponential gives enough information for the same recovery in the specified complex matrix setting.",
+      "statement": "Let $M=\\mathbb{C}^{2\\times 2}$, and let $\\operatorname{End}_{\\mathbb{C}}(M)$ denote the complex-linear maps from $M$ to itself. For $G,X\\in M$, define $L_G(X)=GX$ and $R_G(X)=XG$. The halved commutator is $\\operatorname{ad}_G=\\tfrac12(L_G-R_G)$.\n\nDo there exist functions $\\Lambda_L,\\Lambda_R\\colon M\\to\\operatorname{End}_{\\mathbb{C}}(M)$ for which the following equality holds for every $G\\in M$?\n$$\n\\operatorname{ad}_G=\\tfrac12\\bigl(\\Lambda_L(e^G)-\\Lambda_R(e^G)\\bigr).\n$$\nHere $e^G$ denotes the matrix exponential. The question specializes the extension proposed in Bathory’s Conjecture 3.7 to Eq. (3.42) for complex $2\\times 2$ matrices, with both proposed logarithm operators determined solely by $A=e^G$.",
+      "title": "Recovering the halved commutator from a complex 2×2 matrix exponential (Bathory, Conjecture 3.7)"
+    },
+    "zh": {
+      "contribution": "本题取二阶复矩阵，询问是否存在一对只以矩阵指数为输入的算子值函数，对所有生成矩阵满足该等式。Lean 固定存在命题，TrureTuring 的固定声明证明其否定。",
+      "credit": "Michal Bathory 提出该演算，在引理 3.4 证明实对称情形的等式，并在猜想 3.7 提出复矩阵推广。TrureTuring 给出本题所登记情形的形式化否证。",
+      "motivation": "巴托里借助半交换子表达矩阵函数的导数。式 (3.42) 的复矩阵推广涉及矩阵指数是否保留了恢复半交换子所需的信息。",
+      "statement": "设 $M=\\mathbb{C}^{2\\times 2}$，记 $\\operatorname{End}_{\\mathbb{C}}(M)$ 为 $M$ 到自身的复线性映射空间。对 $G,X\\in M$，定义 $L_G(X)=GX$ 和 $R_G(X)=XG$，并记半交换子为 $\\operatorname{ad}_G=\\tfrac12(L_G-R_G)$。\n\n是否存在函数 $\\Lambda_L,\\Lambda_R\\colon M\\to\\operatorname{End}_{\\mathbb{C}}(M)$，使下列等式对每个 $G\\in M$ 都成立？\n$$\n\\operatorname{ad}_G=\\tfrac12\\bigl(\\Lambda_L(e^G)-\\Lambda_R(e^G)\\bigr).\n$$\n这里 $e^G$ 表示矩阵指数。本题取巴托里猜想 3.7 所涉及的式 (3.42) 的复 $2\\times 2$ 矩阵情形，要求两个候选对数算子只由 $A=e^G$ 决定。",
+      "title": "巴托里猜想 3.7 中从二阶复矩阵指数恢复半交换子的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-021159-F496-bathory-2025-commutator-logarithm-branch-refutation",
+  "review_scope": {
+    "boundary_cases": "The identity is tested, including all G whose exponential is the identity. Values outside the exponential image have no effect on the equality.",
+    "correspondence": {
+      "conclusion": "The two functions must produce half their left-minus-right difference equal to the halved commutator for every G. Lean states this existence claim with exactly these quantifiers and this equality.",
+      "correspondence": "The frozen formula preserves the factor and sign from Eq. (3.42), with Lambda values for its proposed exponential-dependent logarithm operators. The Lean goal expresses the same equality using matrix and linear-map operations.",
+      "definitions": "Equation (1.1) on p. 1 gives multiplication on the left and right by G and their halved difference. The frozen README and Lean use these operators over the full complex two-by-two matrix space.",
+      "hypotheses": "The frozen manuscript fixes one pair of functions to complex-linear endomorphisms for every G. Both receive only A = exp G, for which G supplies a logarithm.",
+      "reviewer": "site-review-Y6-OVpzJAhv-dBu8GHmhE8UnJcXfFRktFDKBZqkikBY",
+      "scope": "The comparison covers Eq. (3.42) under the two-by-two, single-valued, exponential-only interpretation. Bathory’s broader extension also concerns functional calculus, other identities and choices compatible with logarithms.",
+      "source_statement": "Bathory’s v3 Conjecture 3.7 on p. 15 proposes extending the listed identities to every complex G and each A with a logarithm. The registered identity is Lemma 3.4, Eq. (3.42), on p. 12."
+    },
+    "dependencies": "The source correspondence uses v3 Eq. (1.1), Lemma 3.4 and Conjecture 3.7. The target imports Mathlib’s matrix exponential and exponential API. The solution separately imports the pinned TrureTuring theorem.",
+    "domains": "Both matrix indices are Fin 2 and the scalar field is ℂ. The candidate functions take matrices to complex-linear endomorphisms of the full matrix space.",
+    "nonvacuity": "G can be zero and can also be a nonscalar matrix with the same exponential, as documented in the fixed TrureTuring refutation.",
+    "preparer": "site-publication-d16fff0bf56e56d1f4f736157df5d75a95a4e7bc",
+    "reviewer": "site-review-Y6-OVpzJAhv-dBu8GHmhE8UnJcXfFRktFDKBZqkikBY",
+    "source_sha256": "96a37eea90afa3db120b26f0a93ecc1f84617d3178db1120a5b00b5b65ca6278",
+    "target_digest": "e9d5e2a40e795f5219e19e809f105ae282cc97f3d050970fb5d44e34abae63bf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michal Bathory"
+    ],
+    "locator": "§3.3, p. 15, Conjecture 3.7, specifically the proposed complex extension of Lemma 3.4, Eq. (3.42), p. 12, for 2×2 matrices and logarithm operators that depend only on A = exp(G).",
+    "path": "README.md",
+    "prior_credit": "Michal Bathory proves Eq. (3.42) for real symmetric generators in Lemma 3.4 and proposes the complex extension in Conjecture 3.7.",
+    "revision": "d16fff0bf56e56d1f4f736157df5d75a95a4e7bc",
+    "sha256": "96a37eea90afa3db120b26f0a93ecc1f84617d3178db1120a5b00b5b65ca6278"
+  },
+  "source_digest": "96a37eea90afa3db120b26f0a93ecc1f84617d3178db1120a5b00b5b65ca6278",
+  "sources": {
+    "README.md": {
+      "sha256": "96a37eea90afa3db120b26f0a93ecc1f84617d3178db1120a5b00b5b65ca6278"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Normed.Algebra.MatrixExponential\nimport Mathlib.Analysis.SpecialFunctions.Exponential\n\n/-- Equation (3.42) for complex two-by-two matrices with logarithm operators determined by the exponential. -/\ndef wishpool_target_prop : Prop :=\n  ∃ ΛL ΛR : Matrix (Fin 2) (Fin 2) ℂ →\n      (Matrix (Fin 2) (Fin 2) ℂ →ₗ[ℂ] Matrix (Fin 2) (Fin 2) ℂ),\n    ∀ G : Matrix (Fin 2) (Fin 2) ℂ,\n      (1 / 2 : ℂ) • (LinearMap.mulLeft ℂ G - LinearMap.mulRight ℂ G) =\n        (1 / 2 : ℂ) • (ΛL (NormedSpace.exp G) - ΛR (NormedSpace.exp G))\n",
+    "state": "preparing",
+    "target_digest": "e9d5e2a40e795f5219e19e809f105ae282cc97f3d050970fb5d44e34abae63bf"
+  },
+  "target_id": "proposition"
+}
